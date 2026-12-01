@@ -1,14 +1,3 @@
-"""
-Procesos Estocásticos - Proyecto final
-Simulación de la carga de un servidor web: proceso de difusión y Monte Carlo
-
-Universidad Distrital Francisco José de Caldas
-
-Ejecutar:  python simulacion_servidor.py
-Genera:    figuras/fig1_trayectorias.png, figuras/fig2_validacion_mc.png,
-           resultados/*.csv y un resumen en consola.
-Todos los resultados son reproducibles gracias a la semilla fija SEMILLA.
-"""
 
 import importlib.util
 import math
@@ -19,7 +8,7 @@ import time
 
 
 def asegurar_dependencias():
-    """Si falta numpy o matplotlib, los instala automáticamente con pip (solo la primera vez)."""
+    """Si falta numpy o matplotlib, los instala automáticamente con pip"""
     faltantes = [p for p in ("numpy", "matplotlib") if importlib.util.find_spec(p) is None]
     if faltantes:
         print(f"Instalando librerías faltantes: {', '.join(faltantes)} ...")
@@ -41,12 +30,11 @@ if not MOSTRAR_VENTANAS:
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 12, "legend.fontsize": 9})
 
-# np.trapezoid existe desde NumPy 2.0; en versiones anteriores se llama np.trapz
+
 trapecio = getattr(np, "trapezoid", None) or np.trapz
 
 
 def mostrar(fig, archivo, titulo):
-    """Guarda la figura (la misma que va en el reporte) y la muestra en una ventana."""
     fig.savefig(archivo, dpi=200)
     print(f"\n>> Figura guardada en {archivo}")
     if MOSTRAR_VENTANAS:
@@ -57,7 +45,7 @@ def mostrar(fig, archivo, titulo):
 
 
 def phi(z):
-    """Función de distribución acumulada de la normal estándar (reemplaza a scipy)."""
+    """Función de distribución acumulada de la normal estándar."""
     return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 # ---------------------------------------------------------------------------
