@@ -20,8 +20,7 @@ asegurar_dependencias()
 import numpy as np
 import matplotlib
 
-# Ventanas en pantalla: se abren si hay pantalla disponible. Con la opción
-# --sin-ventanas (o en un servidor sin pantalla) solo se guardan las figuras en disco.
+
 SIN_PANTALLA = sys.platform.startswith("linux") and not (
     os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 MOSTRAR_VENTANAS = "--sin-ventanas" not in sys.argv and not SIN_PANTALLA
